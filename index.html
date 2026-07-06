@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Titanic EDA · Data Cleaning & Exploratory Analysis</title>
+  <meta name="description" content="Interactive Exploratory Data Analysis and Data Cleaning on the Titanic dataset. Discover patterns, trends, and relationships between variables." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="style.css?v=2" />
+</head>
+<body>
+
+  <!-- HERO -->
+  <header class="hero" id="hero">
+    <div class="hero-bg"></div>
+    <div class="particles" id="particles"></div>
+    <div class="hero-content">
+      <div class="badge-row">
+        <span class="badge">Titanic Dataset</span>
+        <span class="badge badge-outline">Prodigy InfoTech · Task 2</span>
+      </div>
+      <h1 class="hero-title">Titanic <span class="gradient-text" data-text="EDA">EDA</span></h1>
+      <p class="hero-sub">Data Cleaning &amp; Exploratory Data Analysis — uncovering survival patterns aboard RMS Titanic</p>
+      <div class="hero-stats" id="heroStats">
+        <div class="stat-card"><span class="stat-num">891</span><span class="stat-label">Passengers</span></div>
+        <div class="stat-card"><span class="stat-num">342</span><span class="stat-label">Survived</span></div>
+        <div class="stat-card"><span class="stat-num">866</span><span class="stat-label">Missing Values</span></div>
+        <div class="stat-card"><span class="stat-num">12</span><span class="stat-label">Features</span></div>
+      </div>
+      <a href="#cleaning" class="cta-btn">Explore Analysis</a>
+    </div>
+  </header>
+
+  <!-- NAV -->
+  <nav class="top-nav" id="topNav">
+    <div class="nav-inner">
+      <span class="nav-brand">Titanic EDA</span>
+      <div class="nav-links">
+        <a href="#cleaning" class="nav-link">Data Cleaning</a>
+        <a href="#overview" class="nav-link">Overview</a>
+        <a href="#survival" class="nav-link">Survival</a>
+        <a href="#demographics" class="nav-link">Demographics</a>
+        <a href="#correlations" class="nav-link">Correlations</a>
+        <a href="#insights" class="nav-link">Key Insights</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="main-content">
+
+    <!-- DATA CLEANING -->
+    <section class="section" id="cleaning">
+      <div class="section-header">
+        <div class="section-icon">🧹</div>
+        <div>
+          <h2 class="section-title">Data Cleaning</h2>
+          <p class="section-desc">Identifying and handling missing values, duplicates, and data quality issues</p>
+        </div>
+      </div>
+
+      <div class="cards-grid">
+        <div class="glass-card full-width">
+          <h3 class="card-title">Dataset Column Overview</h3>
+          <div class="table-wrap">
+            <table class="data-table" id="overviewTable">
+              <thead>
+                <tr>
+                  <th>Column</th><th>Data Type</th><th>Non-Null</th><th>Missing</th><th>Missing %</th><th>Unique Values</th><th>Action Taken</th>
+                </tr>
+              </thead>
+              <tbody id="overviewTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="cards-grid mt-4">
+        <div class="glass-card">
+          <h3 class="card-title">Missing Values by Column</h3>
+          <div class="chart-wrap"><canvas id="missingChart"></canvas></div>
+        </div>
+        <div class="glass-card">
+          <h3 class="card-title">Cleaning Steps Applied</h3>
+          <div class="steps-list" id="cleaningSteps"></div>
+        </div>
+      </div>
+
+      <div class="cards-grid mt-4">
+        <div class="glass-card full-width">
+          <h3 class="card-title">Descriptive Statistics (After Cleaning)</h3>
+          <div class="table-wrap">
+            <table class="data-table" id="statsTable">
+              <thead>
+                <tr><th>Feature</th><th>Count</th><th>Mean</th><th>Std Dev</th><th>Min</th><th>25%</th><th>Median</th><th>75%</th><th>Max</th></tr>
+              </thead>
+              <tbody id="statsTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DISTRIBUTION OVERVIEW -->
+    <section class="section" id="overview">
+      <div class="section-header">
+        <div class="section-icon">📊</div>
+        <div>
+          <h2 class="section-title">Distribution Overview</h2>
+          <p class="section-desc">Understanding the shape and spread of key numerical and categorical variables</p>
+        </div>
+      </div>
+
+      <div class="cards-grid">
+        <div class="glass-card">
+          <h3 class="card-title">Passenger Class Distribution</h3>
+          <div class="chart-wrap"><canvas id="pclassChart"></canvas></div>
+        </div>
+        <div class="glass-card">
+          <h3 class="card-title">Sex Distribution</h3>
+          <div class="chart-wrap"><canvas id="sexChart"></canvas></div>
+        </div>
+        <div class="glass-card">
+          <h3 class="card-title">Embarkation Port</h3>
+          <div class="chart-wrap"><canvas id="embarkedChart"></canvas></div>
+        </div>
+        <div class="glass-card">
+          <h3 class="card-title">Age Distribution</h3>
+          <div class="chart-wrap"><canvas id="ageDistChart"></canvas></div>
+        </div>
+        <div class="glass-card">
+          <h3 class="card-title">Fare Distribution</h3>
+          <div class="chart-wrap"><canvas id="fareDistChart"></canvas></div>
+        </div>
+        <div class="glass-card">
+          <h3 class="card-title">Family Size Distribution</h3>
+          <div class="chart-wrap"><canvas id="familySizeChart"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SURVIVAL ANALYSIS -->
+    <section class="section" id="survival">
+      <div class="section-header">
+        <div class="section-icon">⚓</div>
+        <div>
+          <h2 class="section-title">Survival Analysis</h2>
+          <p class="section-desc">Who survived? Drilling into survival rates across all key variables</p>
+        </div>
+      </div>
+
+      <div class="survival-banner">
+        <div class="survival-stat survived">
+          <span class="surv-pct" id="survPct">38.4%</span>
+          <span class="surv-label">Survival Rate</span>
+        </div>
+        <div class="survival-bar-wrap">
+          <div class="survival-bar" id="survBar"></div>
+        </div>
+        <div class="survival-stat perished">
+          <span class="surv-pct" id="perPct">61.6%</span>
+          <span class="surv-label">Perished</span>
+        </div>
+      </div>
+
+      <div class="cards-grid mt-4">
+        <div class="glass-card">
+          <h3 class="card-title">Survival by Passenger Class</h3>
+          <div class="chart-wrap"><canvas id="survByPclassChart"></canvas></div>
+        </div>
+        <div class="glass-card">
+          <h3 class="card-title">Survival by Sex</h3>
+          <div class="chart-wrap"><canvas id="survBySexChart"></canvas></div>
+        </div>
+        <div class="glass-card">
+          <h3 class="card-title">Survival by Age Group</h3>
+          <div class="chart-wrap"><canvas id="survByAgeChart"></canvas></div>
+        </div>
+        <div class="glass-card">
+          <h3 class="card-title">Survival by Embarkation</h3>
+          <div class="chart-wrap"><canvas id="survByEmbarkChart"></canvas></div>
+        </div>
+        <div class="glass-card">
+          <h3 class="card-title">Survival by Fare Bracket</h3>
+          <div class="chart-wrap"><canvas id="survByFareChart"></canvas></div>
+        </div>
+        <div class="glass-card">
+          <h3 class="card-title">Survival by Family Size</h3>
+          <div class="chart-wrap"><canvas id="survByFamilyChart"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEMOGRAPHICS -->
+    <section class="section" id="demographics">
+      <div class="section-header">
+        <div class="section-icon">👥</div>
+        <div>
+          <h2 class="section-title">Demographics Deep Dive</h2>
+          <p class="section-desc">Cross-variable analysis: age, sex, class and fare interactions</p>
+        </div>
+      </div>
+
+      <div class="cards-grid">
+        <div class="glass-card">
+          <h3 class="card-title">Average Age by Passenger Class</h3>
+          <div class="chart-wrap"><canvas id="ageByPclassChart"></canvas></div>
+        </div>
+        <div class="glass-card">
+          <h3 class="card-title">Average Fare by Passenger Class</h3>
+          <div class="chart-wrap"><canvas id="fareByPclassChart"></canvas></div>
+        </div>
+        <div class="glass-card full-width">
+          <h3 class="card-title">Sex x Class x Survival Breakdown</h3>
+          <div class="chart-wrap chart-wide"><canvas id="sexClassSurvChart"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CORRELATIONS -->
+    <section class="section" id="correlations">
+      <div class="section-header">
+        <div class="section-icon">🔗</div>
+        <div>
+          <h2 class="section-title">Correlation Analysis</h2>
+          <p class="section-desc">Relationships between numerical features and survival outcome</p>
+        </div>
+      </div>
+
+      <div class="cards-grid">
+        <div class="glass-card full-width">
+          <h3 class="card-title">Correlation Matrix (Numerical Features)</h3>
+          <div class="corr-matrix-wrap" id="corrMatrix"></div>
+        </div>
+      </div>
+
+      <div class="cards-grid mt-4">
+        <div class="glass-card full-width">
+          <h3 class="card-title">Feature Correlation with Survival</h3>
+          <div class="chart-wrap"><canvas id="corrBarChart"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KEY INSIGHTS -->
+    <section class="section" id="insights">
+      <div class="section-header">
+        <div class="section-icon">💡</div>
+        <div>
+          <h2 class="section-title">Key Insights and Findings</h2>
+          <p class="section-desc">Summary of patterns, trends, and actionable conclusions from the EDA</p>
+        </div>
+      </div>
+
+      <div class="insights-grid" id="insightsGrid"></div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <p><strong>Titanic EDA</strong> — Data from <a href="https://www.kaggle.com/c/titanic" target="_blank">Kaggle Titanic Competition</a></p>
+      <p>Prodigy InfoTech Internship · Task 2 · Data Cleaning and Exploratory Data Analysis</p>
+    </div>
+  </footer>
+
+  <script src="data.js?v=2"></script>
+  <script src="eda.js?v=2"></script>
+</body>
+</html>
